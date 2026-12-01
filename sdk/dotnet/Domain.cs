@@ -54,11 +54,9 @@ namespace Pulumi.Mailgun
     ///     // TTL is set to 300 seconds (5 minutes) for faster updates as recommended by Mailgun
     ///     // You can adjust the TTL to your desired value
     ///     var defaultReceiving = new List&lt;Cloudflare.DnsRecord&gt;();
-    ///     foreach (var range in .ToDictionary(item =&gt; {
-    ///         var record = item.Value;
+    ///     foreach (var range in .ToDictionary(record =&gt; {
     ///         return record.Id.ToString(System.Globalization.CultureInfo.InvariantCulture);
-    ///     }, item =&gt; {
-    ///         var record = item.Value;
+    ///     }, record =&gt; {
     ///         return 
     ///         {
     ///             { "type", record.RecordType },
@@ -78,11 +76,9 @@ namespace Pulumi.Mailgun
     ///         }));
     ///     }
     ///     var defaultSending = new List&lt;Cloudflare.DnsRecord&gt;();
-    ///     foreach (var range in .ToDictionary(item =&gt; {
-    ///         var record = item.Value;
+    ///     foreach (var range in .ToDictionary(record =&gt; {
     ///         return record.Id.ToString(System.Globalization.CultureInfo.InvariantCulture);
-    ///     }, item =&gt; {
-    ///         var record = item.Value;
+    ///     }, record =&gt; {
     ///         return 
     ///         {
     ///             { "name", record.Name },
@@ -107,11 +103,9 @@ namespace Pulumi.Mailgun
     ///     {
     ///         "mxa.mailgun.org",
     ///         "mxb.mailgun.org",
-    ///     }.ToDictionary(item =&gt; {
-    ///         var entry = item.Value;
+    ///     }.ToDictionary(entry =&gt; {
     ///         return entry;
-    ///     }, item =&gt; {
-    ///         var entry = item.Value;
+    ///     }, entry =&gt; {
     ///         return entry;
     ///     }).Select(pair =&gt; new { pair.Key, pair.Value }))
     ///     {
